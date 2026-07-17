@@ -1,0 +1,55 @@
+:root{--template-accent:#6f5aa7;--template-soft:#f0ecfa;--template-ink:#4e397e}
+.cat-template .cat-dot,.cat-heading.cat-template .cat-dot{background:var(--template-accent)!important}
+.nav-item.cat-template.active{border-left-color:var(--template-accent)!important;color:#fff}
+.template-category-intro{max-width:840px;margin:-6px 0 20px;color:var(--muted);font-size:14px;line-height:1.7}
+.overview-card[data-template-card="1"] .code{color:var(--template-accent)}
+.template-section .eyebrow{color:var(--template-accent)}
+.template-workspace{display:grid;gap:18px}
+.template-toolbar{position:sticky;top:72px;z-index:12;display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:color-mix(in srgb,var(--panel) 94%,transparent);box-shadow:0 8px 24px rgba(38,28,63,.08);backdrop-filter:blur(12px)}
+.template-progress{min-width:170px;flex:1;display:grid;grid-template-columns:auto minmax(80px,220px) auto;align-items:center;gap:9px}
+.template-progress-label,.template-progress-value{font:600 10.5px var(--font-mono);color:var(--muted);white-space:nowrap}
+.template-progress-track{height:8px;overflow:hidden;border:1px solid var(--border);border-radius:99px;background:var(--paper)}
+.template-progress-track i{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--template-accent),#a685e8);transition:width .25s ease}
+.template-save-state{min-width:112px;font-size:11px;color:var(--template-ink)}
+.template-toolbar-actions{display:flex;flex-wrap:wrap;gap:7px}
+.template-btn{min-height:35px;padding:8px 11px;border:1px solid var(--border);border-radius:7px;background:var(--paper);color:var(--ink);font:600 11.5px var(--font-sans);cursor:pointer;transition:transform .17s ease,border-color .17s ease,box-shadow .17s ease}
+.template-btn:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--template-accent) 48%,var(--border));box-shadow:0 6px 15px rgba(46,33,76,.08)}
+.template-btn.is-primary{border-color:var(--template-accent);background:var(--template-accent);color:#fff}
+.template-btn.is-danger{color:#9a3030}
+.template-form{display:grid;gap:16px}
+.template-group{padding:20px;border:1px solid var(--border);border-radius:12px;background:var(--panel);box-shadow:0 7px 22px rgba(31,45,56,.04)}
+.template-group-title{display:flex;align-items:center;gap:9px;margin:0 0 15px;font:600 11px var(--font-mono);letter-spacing:.075em;text-transform:uppercase;color:var(--template-ink)}
+.template-group-title::before{content:"";width:18px;height:3px;border-radius:99px;background:var(--template-accent)}
+.template-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.template-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.template-field.is-wide{grid-column:1/-1}
+.template-field>span{font-size:12px;line-height:1.4;color:var(--muted)}
+.template-field input,.template-field textarea,.template-field select,.template-table input,.template-table textarea,.template-table select{width:100%;box-sizing:border-box;border:1px solid var(--border);border-radius:7px;background:var(--paper);color:var(--ink);font:13px/1.45 var(--font-sans)}
+.template-field input,.template-field select{min-height:41px;padding:8px 10px}
+.template-field textarea{min-height:94px;padding:10px 11px;resize:vertical}
+.template-field input:focus,.template-field textarea:focus,.template-field select:focus,.template-table input:focus,.template-table textarea:focus,.template-table select:focus{border-color:var(--template-accent);outline:3px solid color-mix(in srgb,var(--template-accent) 15%,transparent)}
+.template-table-panel{padding:20px;border:1px solid var(--border);border-radius:12px;background:var(--panel)}
+.template-table-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.template-table-head .template-group-title{margin:0}
+.template-table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:9px}
+.template-table{width:100%;min-width:760px;border-collapse:collapse;font-size:12px}
+.template-table th,.template-table td{padding:7px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+.template-table th{background:var(--paper);font:600 10px var(--font-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.template-table tr:last-child td{border-bottom:0}
+.template-table input,.template-table select{min-height:36px;padding:7px 8px}
+.template-table textarea{min-height:58px;padding:8px;resize:vertical}
+.template-row-remove{width:32px;height:32px;border:1px solid var(--border);border-radius:6px;background:var(--paper);color:#a13c3c;cursor:pointer;font-size:16px}
+.template-privacy{display:flex;align-items:flex-start;gap:9px;padding:12px 14px;border-inline-start:3px solid var(--template-accent);border-radius:0 8px 8px 0;background:var(--template-soft);color:var(--template-ink);font-size:12px;line-height:1.55}
+.template-copy-status{min-height:18px;font-size:11.5px;color:var(--template-ink)}
+html[dir="rtl"] .template-table th,html[dir="rtl"] .template-table td{text-align:right}
+html[dir="rtl"] .template-group-title{letter-spacing:0}
+@media(max-width:900px){.template-toolbar{position:static;align-items:flex-start;flex-wrap:wrap}.template-progress{min-width:100%;order:-1}.template-save-state{flex:1}.template-form-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.template-category-intro{font-size:13px}.template-group,.template-table-panel{padding:15px}.template-toolbar-actions{width:100%}.template-toolbar-actions .template-btn{flex:1}.template-progress{grid-template-columns:auto 1fr auto}.template-save-state{width:100%}}
+@media(min-width:1800px){.template-group,.template-table-panel{padding:26px}.template-form-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.template-field.is-wide{grid-column:span 2}.template-table{font-size:13.5px}}
+@media(prefers-reduced-motion:reduce){.template-progress-track i,.template-btn{transition:none}}
+@media print{
+  body>*:not(.shell),.sidebar,.mobile-topbar,.site-header,.site-footer,.template-toolbar,.section:not(.active){display:none!important}
+  .shell,.main,.section.active,.template-workspace,.template-form{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+  .template-group,.template-table-panel{break-inside:avoid;box-shadow:none;margin:0 0 12px}
+  .template-field textarea{min-height:70px}
+}

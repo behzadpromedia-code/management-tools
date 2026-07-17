@@ -1,0 +1,112 @@
+.nav-group-toggle{
+  --group-color:var(--gold);
+  width:100%;
+  min-height:42px;
+  margin:9px 0 4px;
+  padding:9px 10px 9px 12px;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:10px;
+  background:rgba(255,255,255,.035);
+  color:#c9cdd2;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-family:var(--font-mono);
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.08em;
+  line-height:1.25;
+  text-align:left;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:background .22s ease,border-color .22s ease,color .22s ease,transform .22s ease;
+}
+.nav-group-toggle::before{
+  content:"";
+  width:4px;
+  height:22px;
+  flex:0 0 4px;
+  border-radius:99px;
+  background:var(--group-color);
+  box-shadow:0 0 14px color-mix(in srgb,var(--group-color) 55%,transparent);
+}
+.nav-group-toggle:hover{
+  color:#fff;
+  border-color:color-mix(in srgb,var(--group-color) 50%,rgba(255,255,255,.08));
+  background:rgba(255,255,255,.075);
+  transform:translateX(2px);
+}
+.nav-group-toggle:focus-visible{
+  outline:2px solid var(--group-color);
+  outline-offset:2px;
+}
+.nav-group-toggle[aria-expanded="true"]{
+  color:#fff;
+  border-color:color-mix(in srgb,var(--group-color) 55%,rgba(255,255,255,.08));
+  background:linear-gradient(90deg,color-mix(in srgb,var(--group-color) 19%,transparent),rgba(255,255,255,.045));
+}
+.nav-group-title{min-width:0;flex:1;}
+.nav-group-count{
+  min-width:24px;
+  padding:3px 6px;
+  border-radius:99px;
+  background:rgba(255,255,255,.08);
+  color:#aeb4bc;
+  font-size:9px;
+  line-height:1.2;
+  text-align:center;
+}
+.nav-group-toggle[aria-expanded="true"] .nav-group-count{
+  background:color-mix(in srgb,var(--group-color) 25%,rgba(255,255,255,.08));
+  color:#fff;
+}
+.nav-group-chevron{
+  width:8px;
+  height:8px;
+  flex:0 0 8px;
+  border-right:1.5px solid currentColor;
+  border-bottom:1.5px solid currentColor;
+  transform:rotate(45deg) translate(-2px,-2px);
+  transition:transform .24s ease;
+}
+.nav-group-toggle[aria-expanded="true"] .nav-group-chevron{
+  transform:rotate(225deg) translate(-1px,-1px);
+}
+.nav-group-items{
+  max-height:0;
+  opacity:0;
+  overflow:hidden;
+  padding-left:8px;
+  border-left:1px solid transparent;
+  transform:translateY(-4px);
+  transition:max-height .34s cubic-bezier(.2,.8,.2,1),opacity .2s ease,transform .3s ease,border-color .25s ease;
+}
+.nav-group-items.is-open{
+  max-height:1100px;
+  opacity:1;
+  border-left-color:color-mix(in srgb,var(--group-color) 42%,transparent);
+  transform:translateY(0);
+}
+.nav-group-items .nav-item{
+  margin:1px 0;
+  padding-left:10px;
+}
+.nav-group-items .nav-item.active{
+  box-shadow:inset 3px 0 0 var(--group-color);
+}
+.nav-group-toggle[data-group="finance"],.nav-group-items[data-group="finance"]{--group-color:var(--gold);}
+.nav-group-toggle[data-group="marketing"],.nav-group-items[data-group="marketing"]{--group-color:var(--rust);}
+.nav-group-toggle[data-group="strategy"],.nav-group-items[data-group="strategy"]{--group-color:var(--cat-strategy);}
+.nav-group-toggle[data-group="hr"],.nav-group-items[data-group="hr"]{--group-color:var(--cat-hr);}
+.nav-group-toggle[data-group="control"],.nav-group-items[data-group="control"]{--group-color:var(--teal);}
+.nav-group-toggle[data-group="advancedanalytics"],.nav-group-items[data-group="advancedanalytics"]{--group-color:var(--advanced-accent,#167d8b);}
+.nav-group-toggle[data-group="strategictemplates"],.nav-group-items[data-group="strategictemplates"]{--group-color:var(--template-accent,#6f5aa7);}
+.nav-group-toggle[data-group="reference"],.nav-group-items[data-group="reference"]{--group-color:#8b929b;}
+html[dir="rtl"] .nav-group-toggle{text-align:right;padding-right:12px;padding-left:10px;}
+html[dir="rtl"] .nav-group-toggle:hover{transform:translateX(-2px);}
+html[dir="rtl"] .nav-group-items{padding-left:0;padding-right:8px;border-left:0;border-right:1px solid transparent;}
+html[dir="rtl"] .nav-group-items.is-open{border-right-color:color-mix(in srgb,var(--group-color) 42%,transparent);}
+html[dir="rtl"] .nav-group-items .nav-item{padding-left:10px;padding-right:10px;}
+@media (prefers-reduced-motion:reduce){
+  .nav-group-toggle,.nav-group-chevron,.nav-group-items{transition:none!important;}
+}
