@@ -8,7 +8,7 @@
 | **2. Модернизация архитектуры (Vite)** | Центральный реестр инструментов, чистые модули (`core/`, `storage/`, `i18n/`, `theme/`, `security/`), CSP, миграция данных, E2E/интеграционные тесты | Этап 1 | Регрессии в 90 существующих разделах и inline-зависимостях | Завершён (локальный фундамент + `vite build`) |
 | **3. Supabase и многопользовательская архитектура** | Multi-tenant SQL-миграции (`organizations`, `memberships`, `invitations`, 7 ролей), RLS, Auth/2FA, очередь офлайн-синхронизации, тесты изоляции 2 предприятий | Этап 2 | Живое подключение требует внешних учётных данных Supabase и SMTP | Подготовлен локально (ожидает живой Supabase) |
 | **4. Публикация и SaaS-модель** | Окружения Dev/Staging/Prod, GitHub Actions CI/CD, `_headers` (строгая CSP), `sitemap.xml`, `robots.txt`, тарифы Free/Pro/Business/Enterprise, feature-gates, `/admin` | Этап 3 | Реальные платежи и домен требуют подтверждения владельца | Подготовлен локально (без платежей и домена) |
-| **5. Интеллектуальная система менеджмента** | Единая бизнес-модель, цепочка передачи данных `PESTEL → SWOT → TOWS → Strategy → BSC → OKR → KPI → Projects → RACI → Budget → Control`, Executive Dashboard, AI Provider Adapter (включая Ollama), API-контракт Forixa | Этапы 2–4 | Вымышленные данные в рабочем пространстве, prompt injection, утечка контекста между организациями | Запланировано |
+| **5. Интеллектуальная система менеджмента** | Единая бизнес-модель, цепочка передачи данных `PESTEL → SWOT → TOWS → Strategy → BSC → OKR → KPI → Projects → RACI → Budget → Control`, Executive Dashboard, AI Provider Adapter (включая Ollama), API-контракт Forixa | Этапы 2–4 | Вымышленные данные в рабочем пространстве, prompt injection, утечка контекста между организациями | Завершён (локальное ядро + контракты) |
 
 ## Чек-листы этапов
 
@@ -46,8 +46,9 @@
 - [ ] Подключить домен, Cloudflare Pages и реальный биллинг — **ожидает подтверждения владельца**.
 
 ### Этап 5. Интеллектуальная система менеджмента
-- [ ] Реализовать единую графовую/реляционную бизнес-модель (`src/domain/business-model.js`).
-- [ ] Реализовать конвейер передачи данных между инструментами (`PESTEL → SWOT → TOWS → BSC → OKR → KPI → Projects → RACI → Budget → Decisions`).
-- [ ] Реализовать живой Executive Dashboard на реальных данных предприятия (с явной маркировкой демо-данных).
-- [ ] Реализовать независимый `AI Provider Adapter` (локальный детерминированный аналитический движок, Ollama-адаптер, защита от prompt injection, журналирование, бюджетный лимит, подтверждение действий).
-- [ ] Реализовать версионируемый API-контракт и валидатор интеграции с Forixa (`src/integrations/forixa-adapter.js`).
+- [x] Реализовать единую графовую/реляционную бизнес-модель (`src/domain/business-model.js`: 12 сущностей с проверкой изоляции организаций).
+- [x] Реализовать конвейер передачи данных между инструментами (`src/domain/workflow-pipeline.js`: `PESTEL → SWOT → TOWS → Strategy → BSC → OKR → KPI → Projects → RACI → Budget → Control → Decisions`).
+- [x] Реализовать живой агрегатор Executive Dashboard на реальных данных предприятия (`src/domain/executive-dashboard.js`, явный флаг `isDemo`).
+- [x] Реализовать независимый `AI Provider Adapter` (`src/ai/ai-provider.js`: `local-rules`, `ollama`, защита от prompt injection, журналирование, квоты, флаг отключения, подтверждение действий, разделение facts/calculations/recommendations).
+- [x] Реализовать версионируемый API-контракт и валидатор интеграции с Forixa (`src/integrations/forixa-adapter.js`, без изменения кода Forixa).
+- [ ] Подключить живую модель Ollama / внешний LLM и реальный API Forixa — **опционально, требует внешних ресурсов и согласования**.
