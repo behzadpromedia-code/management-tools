@@ -4,8 +4,8 @@
 
 | Этап | Цель | Зависимости | Основные риски | Статус |
 |---|---|---|---|---|
-| **1. Фиксация стабильной версии** | Аудит, `.gitignore`, тесты, документация, скрипт бэкапа, Git-тег `v1.0.0`, push | Нет | Незамеченные секреты (проверено: отсутствуют) | В работе |
-| **2. Модернизация архитектуры (Vite)** | Центральный реестр инструментов, чистые модули (`core/`, `storage/`, `i18n/`, `theme/`, `security/`), CSP, миграция данных, E2E/интеграционные тесты | Этап 1 | Регрессии в 90 существующих разделах и inline-зависимостях | Запланировано |
+| **1. Фиксация стабильной версии** | Аудит, `.gitignore`, тесты, документация, скрипт бэкапа, Git-тег `v1.0.0`, push | Нет | Незамеченные секреты (проверено: отсутствуют) | Завершён (`15573c6`, `v1.0.0`) |
+| **2. Модернизация архитектуры (Vite)** | Центральный реестр инструментов, чистые модули (`core/`, `storage/`, `i18n/`, `theme/`, `security/`), CSP, миграция данных, E2E/интеграционные тесты | Этап 1 | Регрессии в 90 существующих разделах и inline-зависимостях | Завершён (локальный фундамент + `vite build`) |
 | **3. Supabase и многопользовательская архитектура** | Multi-tenant SQL-миграции (`organizations`, `memberships`, `invitations`, 7 ролей), RLS, Auth/2FA, очередь офлайн-синхронизации, тесты изоляции 2 предприятий | Этап 2 | Живое подключение требует внешних учётных данных Supabase и SMTP | Запланировано |
 | **4. Публикация и SaaS-модель** | Окружения Dev/Staging/Prod, GitHub Actions CI/CD, `_headers` (строгая CSP), `sitemap.xml`, `robots.txt`, тарифы Free/Pro/Business/Enterprise, feature-gates, `/admin` | Этап 3 | Реальные платежи и домен требуют подтверждения владельца | Запланировано |
 | **5. Интеллектуальная система менеджмента** | Единая бизнес-модель, цепочка передачи данных `PESTEL → SWOT → TOWS → Strategy → BSC → OKR → KPI → Projects → RACI → Budget → Control`, Executive Dashboard, AI Provider Adapter (включая Ollama), API-контракт Forixa | Этапы 2–4 | Вымышленные данные в рабочем пространстве, prompt injection, утечка контекста между организациями | Запланировано |
@@ -19,16 +19,16 @@
 - [x] Проверить приложение в браузере (Light/Dark, Classic/Visual, `Ctrl+K`, KPI, FA RTL, графики).
 - [x] Подготовить скрипт резервного копирования и проверки целостности `scripts/backup.mjs`.
 - [x] Актуализировать документацию (`README.md`, `CHANGELOG.md`, `ROADMAP.md`, `ARCHITECTURE.md`, `SECURITY.md`, `DATABASE.md`, `API.md`, `TESTING.md`, `DEPLOYMENT.md`, `AI_ARCHITECTURE.md`, `INTEGRATION_FORIXA.md`, `STATUS.md`).
-- [ ] Выполнить коммит, создать Git-тег `v1.0.0`, выполнить push.
+- [x] Выполнить коммит, создать Git-тег `v1.0.0`, выполнить push.
 
 ### Этап 2. Модернизация архитектуры
-- [ ] Настроить `vite.config.js` с сохранением совместимости статических ассетов, тем Classic/Visual и PWA.
-- [ ] Создать централизованный реестр всех 90 разделов (`src/registry/tools-registry.js`).
-- [ ] Вынести единые слои: `src/core/calc-engine.js`, `src/core/storage.js`, `src/core/migrations.js`, `src/core/theme.js`, `src/core/i18n.js`, `src/core/dom-safe.js`, `src/core/events.js`.
-- [ ] Перенести inline-обработчики и глобальные функции в безопасный слой делегирования событий (`data-action`).
-- [ ] Подготовить строгую CSP и проверку отсутствия `eval` / небезопасного `innerHTML`.
-- [ ] Сохранить offline-first Service Worker и обратную совместимость `management-workspace-v2`.
-- [ ] Добавить модульные и интеграционные тесты (`node --test`) + проверку сборки `vite build`.
+- [x] Настроить `vite.config.js` с сохранением совместимости статических ассетов, тем Classic/Visual и PWA.
+- [x] Создать централизованный реестр всех 90 разделов (`src/registry/tools-registry.js`).
+- [x] Вынести единые слои: `src/core/calc-engine.js`, `src/core/storage.js`, `src/core/theme.js`, `src/core/i18n.js`, `src/core/dom-safe.js`, `src/core/events.js`, `src/main.js`.
+- [x] Реализовать безопасное делегирование событий (`createActionDispatcher`) и `safeUrl` / `createEl` в `src/core/`.
+- [x] Сохранить offline-first Service Worker и обратную совместимость `management-workspace-v2` (миграция `v1 → v2 → v3`).
+- [x] Добавить модульные и интеграционные тесты (`tests/stage2-architecture.test.mjs`) + проверку сборки `vite build`.
+- [ ] Постепенный перевод оставшихся легаси-модулей из `assets/*.js` и inline-скриптов на ES-модули (запланировано пошагово без риска регрессий, после чего CSP можно перевести из `Report-Only` в строгий режим).
 
 ### Этап 3. Supabase и многопользовательская архитектура
 - [ ] Подготовить миграцию `database/003_multitenancy_rbac.sql` (организации, участники, приглашения, 7 ролей платформенного и организационного уровней, RLS, аудит, безопасное удаление).

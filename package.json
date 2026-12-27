@@ -3,12 +3,21 @@
   "private": true,
   "version": "1.0.0",
   "description": "Offline-first suite of management calculators, assessments, and templates.",
+  "type": "module",
   "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
     "test": "node --test tests/*.test.mjs",
     "test:calc": "node --test tests/calc-core.test.mjs",
-    "test:static": "node --test tests/static-checks.test.mjs"
+    "test:static": "node --test tests/static-checks.test.mjs",
+    "test:arch": "node --test tests/stage2-architecture.test.mjs",
+    "backup": "node scripts/backup.mjs backup"
   },
   "engines": {
     "node": ">=20"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
   }
 }

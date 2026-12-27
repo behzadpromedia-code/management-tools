@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createRequire } from 'node:module';
 
-const require = createRequire(import.meta.url);
-const calc = require('../assets/calc-core.js');
-const dom = require('../assets/dom-utils.js');
+import '../assets/calc-core.js';
+import '../assets/dom-utils.js';
+
+const calc = globalThis.MGMT_CALC;
+const dom = globalThis.MGMT_DOM;
 
 const approx = (actual, expected, eps = 1e-6) => {
   assert.ok(Number.isFinite(actual), `Expected finite number, got ${actual}`);
