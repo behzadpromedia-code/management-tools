@@ -1,7 +1,7 @@
 /* Service Worker for offline-first Management Tools */
 'use strict';
 
-const CACHE_NAME = 'management-tools-v3';
+const CACHE_NAME = 'management-tools-v4';
 const PRECACHE_URLS = [
   './',
   './index.html',

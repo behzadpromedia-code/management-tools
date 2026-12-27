@@ -123,3 +123,13 @@ test('Design v2 assets are wired with Cyrillic fonts, dark mode, Ctrl+K, and pri
   assert.match(js, /v2ChartTooltip/);
   assert.match(js, /toggleColorScheme/);
 });
+
+test('RTL Persian formulas enforce strict LTR isolation and zero letter-spacing', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const css = fs.readFileSync(path.join(root, 'assets/design-v2.css'), 'utf8');
+  assert.match(html, /class="calc-line" dir="ltr"/);
+  assert.match(html, /<bdi>/);
+  assert.match(css, /html\[dir="rtl"\] \.calc-line[\s\S]*direction:ltr/);
+  assert.match(css, /html\[dir="rtl"\] \.calc-panel-title[\s\S]*letter-spacing:0/);
+  assert.doesNotMatch(html, /\.calc-line[\s\S]{0,120}unicode-bidi:plaintext/);
+});

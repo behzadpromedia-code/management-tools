@@ -110,6 +110,62 @@ html[dir="rtl"] .visual-hero h1{
   letter-spacing:0;
 }
 
+/* Never apply letter-spacing to connected Persian/Arabic script */
+html[dir="rtl"] .calc-panel-title,
+html[dir="rtl"] .panel-title,
+html[dir="rtl"] .eyebrow,
+html[dir="rtl"] .stat-label,
+html[dir="rtl"] .v2-table-head,
+html[dir="rtl"] .nav-group-toggle,
+html[dir="rtl"] .site-header-current span,
+html[dir="rtl"] .brand-tag,
+html[dir="rtl"] .visual-live,
+html[dir="rtl"] .visual-hero-stat span,
+html[dir="rtl"] .v2-cmd-section,
+html[dir="rtl"] .v2-quick-heading,
+html[dir="rtl"] .site-footer-bottom{
+  font-family:'Vazirmatn',var(--font-body);
+  letter-spacing:0 !important;
+  text-transform:none;
+}
+
+/* Mathematical & financial formulas strictly LTR (standard Persian/Iranian convention) */
+html[dir="rtl"] .calc-line,
+html[dir="rtl"] .stat-formula,
+html[dir="rtl"] .gloss-formula{
+  direction:ltr !important;
+  text-align:left !important;
+  unicode-bidi:isolate !important;
+  font-family:'Vazirmatn',var(--font-mono);
+}
+html[dir="rtl"] .calc-line{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:0 5px;
+  direction:ltr;
+  justify-content:flex-start;
+}
+html[dir="rtl"] .calc-line .calc-op{
+  color:var(--muted);
+  font-family:var(--font-mono);
+}
+html[dir="rtl"] .calc-line .calc-sub,
+html[dir="rtl"] .calc-line .calc-res{
+  direction:ltr;
+  unicode-bidi:isolate;
+}
+html[dir="rtl"] .calc-line .lbl{
+  margin-right:0;
+}
+html[dir="rtl"] .calc-panel-title{
+  text-align:right;
+}
+html[dir="rtl"] .stat-value{
+  direction:ltr;
+  unicode-bidi:isolate;
+}
+
 .stat-value,.calc-line,.gloss-formula,input[type="number"],
 .dyn-row-5 span,.dyn-row-4 span,.kpi-metric-value,.site-header-pill,.nav-group-count{
   font-variant-numeric:tabular-nums;

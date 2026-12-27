@@ -811,8 +811,9 @@ html[dir="rtl"] .risk-table th,html[dir="rtl"] .risk-table td{text-align:right}h
   html[dir="rtl"] .cat-heading, html[dir="rtl"] .overview-card h3, html[dir="rtl"] .gloss-name{
     font-family:'Vazirmatn', var(--font-display);
   }
-  html[dir="rtl"] .stat-value, html[dir="rtl"] .stat-formula, html[dir="rtl"] .calc-line,
-  html[dir="rtl"] .gloss-formula{ font-family:'Vazirmatn', var(--font-mono); direction:ltr; text-align:right; unicode-bidi:plaintext; }
+  html[dir="rtl"] .stat-value{ font-family:'Vazirmatn', var(--font-mono); direction:ltr; unicode-bidi:isolate; text-align:right; }
+  html[dir="rtl"] .stat-formula, html[dir="rtl"] .calc-line,
+  html[dir="rtl"] .gloss-formula{ font-family:'Vazirmatn', var(--font-mono); direction:ltr; text-align:left; unicode-bidi:isolate; }
   html[dir="rtl"] .sidebar{ border-left:none; }
   html[dir="rtl"] .nav-item{ text-align:right; }
   html[dir="rtl"] .cat-dot{ margin-right:0; margin-left:8px; }
@@ -3340,7 +3341,15 @@ function fmtN(n){
   return (Math.round(n*100)/100).toLocaleString(localeCode());
 }
 function stepLine(label, formula, substitution, result){
-  return '<div class="calc-line"><span class="lbl">'+label+'</span> = '+formula+' = '+substitution+' = <b>'+result+'</b></div>';
+  return '<div class="calc-line" dir="ltr">'+
+    '<span class="lbl"><bdi>'+label+'</bdi></span>'+
+    '<span class="calc-op"> = </span>'+
+    '<span class="calc-expr"><bdi>'+formula+'</bdi></span>'+
+    '<span class="calc-op"> = </span>'+
+    '<span class="calc-sub" dir="ltr"><bdi>'+substitution+'</bdi></span>'+
+    '<span class="calc-op"> = </span>'+
+    '<b class="calc-res" dir="ltr"><bdi>'+result+'</bdi></b>'+
+  '</div>';
 }
 
 document.getElementById('currencyToggle').addEventListener('click', (e) => {
