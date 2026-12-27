@@ -1,0 +1,14 @@
+{
+  "name": "management-tools",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Offline-first suite of management calculators, assessments, and templates.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:calc": "node --test tests/calc-core.test.mjs",
+    "test:static": "node --test tests/static-checks.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

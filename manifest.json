@@ -1,0 +1,19 @@
+{
+  "name": "Инструменты менеджмента — панель руководителя",
+  "short_name": "Менеджмент",
+  "description": "Калькуляторы, аналитические инструменты, тесты и шаблоны для финансов, маркетинга, продаж, продукта, HR, операций и стратегии.",
+  "lang": "ru",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07141F",
+  "theme_color": "#0B1D2B",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

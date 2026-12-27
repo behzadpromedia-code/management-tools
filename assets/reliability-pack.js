@@ -74,6 +74,7 @@
 
   let restoring=false;
   let saveTimer=0;
+  let validateTimer=0;
   let workspaceTouched=false;
   let lastModalFocus=null;
   let appliedPeriod='year';
@@ -248,40 +249,51 @@
   }
 
   function fieldLabel(input){
-    const label=input.id&&Array.from(document.querySelectorAll('label[for]')).find(candidate=>candidate.htmlFor===input.id);
+    if(input&&input.labels&&input.labels.length)return input.labels[0].textContent.trim();
+    const label=input.id&&document.querySelector('label[for="'+CSS.escape(input.id)+'"]');
     return label?label.textContent.trim():(input.getAttribute('aria-label')||input.id||input.name||'—');
   }
   function sectionFor(id){const el=by(id);return el&&el.closest('.section');}
-  function issue(list,id,key){const section=sectionFor(id);if(!section)return;list.push({section,key,ids:Array.prototype.slice.call(arguments,3)});}
+  function issue(list,id,key,scope){
+    const section=sectionFor(id);
+    if(!section||(scope&&section!==scope))return;
+    list.push({section,key,ids:Array.prototype.slice.call(arguments,4)});
+  }
   function sequenceInvalid(ids){const values=ids.map(num);return values.some((value,index)=>index>0&&value>values[index-1]);}
 
-  function validateAll(){
+  function validateScope(scope){
     const issues=[];
-    document.querySelectorAll('.reliability-validation').forEach(box=>box.remove());
-    document.querySelectorAll('.reliability-invalid').forEach(el=>{el.classList.remove('reliability-invalid');el.removeAttribute('aria-invalid');});
-    document.querySelectorAll('input[type="number"]').forEach(input=>{
+    const root=scope||document;
+    root.querySelectorAll('.reliability-validation').forEach(box=>box.remove());
+    root.querySelectorAll('.reliability-invalid').forEach(el=>{el.classList.remove('reliability-invalid');el.removeAttribute('aria-invalid');el.removeAttribute('aria-describedby');});
+    root.querySelectorAll('input[type="number"]').forEach(input=>{
       if(input.value==='')return;const value=parseFloat(input.value),min=input.min===''?null:parseFloat(input.min),max=input.max===''?null:parseFloat(input.max);
-      if(!isFinite(value)||(min!==null&&value<min)||(max!==null&&value>max)){const section=input.closest('.section');if(section)issues.push({section,key:'reliability.rangeError',field:fieldLabel(input),ids:[input.id]});}
+      if(!isFinite(value)||(min!==null&&value<min)||(max!==null&&value>max)){const section=input.closest('.section');if(section&&(!scope||section===scope))issues.push({section,key:'reliability.rangeError',field:fieldLabel(input),ids:[input.id]});}
     });
-    if(by('be_price')&&num('be_price')<=num('be_varcost'))issue(issues,'be_price','reliability.breakEvenInvalid','be_price','be_varcost');
-    if(by('nps_promoters')&&num('nps_promoters')+num('nps_detractors')>100)issue(issues,'nps_promoters','reliability.npsInvalid','nps_promoters','nps_detractors');
-    if(by('hra_promoters')&&num('hra_promoters')+num('hra_detractors')>100)issue(issues,'hra_promoters','reliability.npsInvalid','hra_promoters','hra_detractors');
-    [['ad_impressions','ad_clicks','ad_leads','ad_conversions'],['hf_applied','hf_screened','hf_interviewed','hf_offered','hf_hired'],['adv_fun_impr','adv_fun_clicks','adv_fun_leads','adv_fun_mql','adv_fun_sql','adv_fun_deals'],['adv_ch_affected','adv_ch_aware','adv_ch_understand','adv_ch_trained','adv_ch_using','adv_ch_sustained']].forEach(ids=>{if(by(ids[0])&&sequenceInvalid(ids))issue(issues,ids[0],'reliability.sequenceError',...ids);});
-    if(by('ab_visitorsA')&&(num('ab_conversionsA')>num('ab_visitorsA')||num('ab_conversionsB')>num('ab_visitorsB')))issue(issues,'ab_visitorsA','reliability.abInvalid','ab_visitorsA','ab_conversionsA','ab_visitorsB','ab_conversionsB');
-    if(by('px_run')&&(num('px_run')>num('px_planned')||num('px_good')>num('px_total')||num('px_ideal')*num('px_total')>num('px_run')))issue(issues,'px_run','reliability.oeeInvalid','px_run','px_planned','px_good','px_total','px_ideal');
-    if(by('dx_optProb')&&Math.abs(num('dx_optProb')+num('dx_baseProb')+num('dx_pessProb')-100)>.001)issue(issues,'dx_optProb','reliability.probabilityInvalid','dx_optProb','dx_baseProb','dx_pessProb');
-    [['ch_lost','ch_start'],['ue_newcust','ue_visitors'],['cx_satisfied','cx_surveys'],['cx_easy','cx_cesTotal'],['cx_repeat','cx_contacts'],['cx_firstResolved','cx_cases'],['cx_slaMet','cx_cases'],['hra_offersAccepted','hra_offersTotal'],['inv_fulfilled','inv_total'],['qx_defects','qx_inspected'],['qx_firstPass','qx_inspected']].forEach(pair=>{if(by(pair[0])&&num(pair[0])>num(pair[1]))issue(issues,pair[0],'reliability.countInvalid',pair[0],pair[1]);});
+    if(by('be_price')&&num('be_price')<=num('be_varcost'))issue(issues,'be_price','reliability.breakEvenInvalid',scope,'be_price','be_varcost');
+    if(by('nps_promoters')&&num('nps_promoters')+num('nps_detractors')>100)issue(issues,'nps_promoters','reliability.npsInvalid',scope,'nps_promoters','nps_detractors');
+    if(by('hra_promoters')&&num('hra_promoters')+num('hra_detractors')>100)issue(issues,'hra_promoters','reliability.npsInvalid',scope,'hra_promoters','hra_detractors');
+    [['ad_impressions','ad_clicks','ad_leads','ad_conversions'],['hf_applied','hf_screened','hf_interviewed','hf_offered','hf_hired'],['adv_fun_impr','adv_fun_clicks','adv_fun_leads','adv_fun_mql','adv_fun_sql','adv_fun_deals'],['adv_ch_affected','adv_ch_aware','adv_ch_understand','adv_ch_trained','adv_ch_using','adv_ch_sustained']].forEach(ids=>{if(by(ids[0])&&sequenceInvalid(ids))issue(issues,ids[0],'reliability.sequenceError',scope,...ids);});
+    if(by('ab_visitorsA')&&(num('ab_conversionsA')>num('ab_visitorsA')||num('ab_conversionsB')>num('ab_visitorsB')))issue(issues,'ab_visitorsA','reliability.abInvalid',scope,'ab_visitorsA','ab_conversionsA','ab_visitorsB','ab_conversionsB');
+    if(by('px_run')&&(num('px_run')>num('px_planned')||num('px_good')>num('px_total')||num('px_ideal')*num('px_total')>num('px_run')))issue(issues,'px_run','reliability.oeeInvalid',scope,'px_run','px_planned','px_good','px_total','px_ideal');
+    if(by('dx_optProb')&&Math.abs(num('dx_optProb')+num('dx_baseProb')+num('dx_pessProb')-100)>.001)issue(issues,'dx_optProb','reliability.probabilityInvalid',scope,'dx_optProb','dx_baseProb','dx_pessProb');
+    [['ch_lost','ch_start'],['ue_newcust','ue_visitors'],['cx_satisfied','cx_surveys'],['cx_easy','cx_cesTotal'],['cx_repeat','cx_contacts'],['cx_firstResolved','cx_cases'],['cx_slaMet','cx_cases'],['hra_offersAccepted','hra_offersTotal'],['inv_fulfilled','inv_total'],['qx_defects','qx_inspected'],['qx_firstPass','qx_inspected']].forEach(pair=>{if(by(pair[0])&&num(pair[0])>num(pair[1]))issue(issues,pair[0],'reliability.countInvalid',scope,pair[0],pair[1]);});
     const grouped=new Map();
     issues.forEach(item=>{if(!grouped.has(item.section))grouped.set(item.section,[]);grouped.get(item.section).push(item);(item.ids||[]).forEach(id=>{const input=by(id);if(input){input.classList.add('reliability-invalid');input.setAttribute('aria-invalid','true');}});});
     grouped.forEach((items,section)=>{
       const box=document.createElement('div');box.className='reliability-validation';box.id=section.id+'-validation';box.setAttribute('role','alert');
       const messages=[];items.forEach(item=>{let message=t(item.key);if(item.field)message=message.replace('{field}',item.field);if(!messages.includes(message))messages.push(message);});
-      box.innerHTML='<strong>'+t('reliability.validationTitle')+'</strong><ul>'+messages.map(message=>'<li>'+String(message).replace(/[&<>]/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[char]))+'</li>').join('')+'</ul>';
+      const esc=window.MGMT_DOM&&window.MGMT_DOM.escapeHtml?window.MGMT_DOM.escapeHtml:(v=>String(v).replace(/[&<>]/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[char])));
+      box.innerHTML='<strong>'+esc(t('reliability.validationTitle'))+'</strong><ul>'+messages.map(message=>'<li>'+esc(message)+'</li>').join('')+'</ul>';
       const head=section.querySelector('.section-head');if(head)head.after(box);else section.prepend(box);
       items.forEach(item=>(item.ids||[]).forEach(id=>{const input=by(id);if(input)input.setAttribute('aria-describedby',box.id);}));
     });
     return issues;
   }
+
+  function validateAll(){return validateScope(null);}
+  function validateActive(){const active=document.querySelector('.section.active');return validateScope(active||null);}
+  function scheduleValidate(){clearTimeout(validateTimer);validateTimer=setTimeout(validateActive,180);}
 
   function collectControls(){
     const result={};
@@ -378,11 +390,11 @@
       const control=event.target;if(!(control instanceof HTMLInputElement||control instanceof HTMLTextAreaElement||control instanceof HTMLSelectElement))return;
       if(control.matches('input[type="number"]')){const normalized=normalizeDigits(control.value);if(normalized!==control.value)control.value=normalized;}
       if(!control.closest('#reliabilityPanel')&&!control.closest('#langToggle')&&!control.closest('#currencyToggle')){workspaceTouched=true;updateWorkspaceBadge();}
-      validateAll();scheduleSave();
+      scheduleValidate();scheduleSave();
     });
-    document.addEventListener('change',event=>{const control=event.target;if(control&&(control.id==='reliabilityPeriod'||control.id==='reliabilityDateFrom'||control.id==='reliabilityDateTo')){updateCustomDateFields();validateAll();return;}validateAll();scheduleSave();});
+    document.addEventListener('change',event=>{const control=event.target;if(control&&(control.id==='reliabilityPeriod'||control.id==='reliabilityDateFrom'||control.id==='reliabilityDateTo')){updateCustomDateFields();validateActive();return;}scheduleValidate();scheduleSave();});
     document.addEventListener('paste',event=>{const control=event.target;if(!control.matches||!control.matches('input[type="number"]'))return;const text=event.clipboardData&&event.clipboardData.getData('text');const normalized=normalizeDigits(text||'');if(text&&normalized!==text){event.preventDefault();control.value=normalized;control.dispatchEvent(new Event('input',{bubbles:true}));}});
-    document.addEventListener('click',event=>{if(event.target.closest&&event.target.closest('.nav-item,.overview-card,[data-site-home]'))setTimeout(scheduleSave,0);});
+    document.addEventListener('click',event=>{if(event.target.closest&&event.target.closest('.nav-item,.overview-card,[data-site-home]'))setTimeout(()=>{validateActive();},0);});
     by('langToggle').addEventListener('click',()=>setTimeout(()=>{saveSettings({locale:currentLang});updateToggleA11y();applyAccessibility();updateWorkspaceBadge();validateAll();scheduleSave();},0));
     by('currencyToggle').addEventListener('click',()=>setTimeout(()=>{saveSettings({currency:currencyCode(),currencySymbol:CUR});updateToggleA11y();updateContextPill();scheduleSave();},0));
     by('reliabilityPanelToggle').addEventListener('click',()=>setWorkspacePanelOpen(!by('reliabilityPanel').classList.contains('is-open'),true));
@@ -394,10 +406,11 @@
     window.addEventListener('beforeunload',saveWorkspace);
   }
 
-  injectQualityThresholds();injectWorkspacePanel();addDemoChips();addBenchmarkCautions();applyConstraints();applyTranslations(currentLang);applyAccessibility();setupModalA11y();
+  if(typeof window.MGMT_BOOT!=='undefined')window.MGMT_BOOT.ready=true;
+  injectQualityThresholds();injectWorkspacePanel();addDemoChips();addBenchmarkCautions();applyConstraints();applyAccessibility();setupModalA11y();
   document.querySelectorAll('input[type="number"]').forEach(input=>{if(!input.inputMode)input.inputMode='decimal';});
   restoreSettingsAndWorkspace();setupEvents();
   if(SECTION_RENDER['quality-management'])SECTION_RENDER['quality-management']();
   applyTranslations(currentLang);applyAccessibility();updateWorkspaceBadge();validateAll();
-  window.MANAGEMENT_RELIABILITY={version:VERSION,save:saveWorkspace,restore:restoreWorkspace,validate:validateAll,exportData:workspaceData};
+  window.MANAGEMENT_RELIABILITY={version:VERSION,save:saveWorkspace,restore:restoreWorkspace,validate:validateAll,validateActive:validateActive,exportData:workspaceData};
 })();

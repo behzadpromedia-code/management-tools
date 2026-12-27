@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Инструменты менеджмента">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07141F"/>
+      <stop offset="100%" stop-color="#15293A"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#247FA8"/>
+      <stop offset="100%" stop-color="#31CFA1"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <rect x="14" y="34" width="8" height="16" rx="2" fill="#247FA8"/>
+  <rect x="28" y="24" width="8" height="26" rx="2" fill="url(#bar)"/>
+  <rect x="42" y="14" width="8" height="36" rx="2" fill="#31CFA1"/>
+</svg>

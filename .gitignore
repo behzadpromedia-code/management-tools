@@ -1,0 +1,38 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Local overrides (never commit real keys or local endpoints)
+assets/app-config.local.js
+*.local.js
+*.local.json
+
+# Node / tooling
+node_modules/
+dist/
+build/
+coverage/
+npm-debug.log*
+
+# Cloudflare / Supabase local state
+.wrangler/
+.dev.vars
+supabase/.temp/
+supabase/.branches/
+
+# Test artifacts
+playwright-report/
+test-results/
+
+# Backups
+backups/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/

@@ -14,7 +14,9 @@
       projectUrl:'',
       publishableKey:'',
       syncDebounceMs:1400,
-      conflictPolicy:'version-check'
+      conflictPolicy:'version-check',
+      maxRetries:5,
+      retryBaseMs:2000
     },
     exchangeRates:{
       enabled:false,

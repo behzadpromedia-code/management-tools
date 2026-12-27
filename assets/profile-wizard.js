@@ -425,6 +425,23 @@
   drop.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();get('profileFile').click();}});
   document.getElementById('currencyToggle')?.addEventListener('click',()=>setTimeout(updateDashboard,0));
   if(typeof SECTION_RENDER!=='undefined') SECTION_RENDER.profile=rerender;
+  window.MGMT_RELIABILITY_ADAPTERS=window.MGMT_RELIABILITY_ADAPTERS||{};
+  window.MGMT_RELIABILITY_ADAPTERS.profileWizard={
+    get:()=>({values:readValues(),autoEbit:state.autoEbit,autoNet:state.autoNet,applied:state.applied}),
+    restore:data=>{
+      if(!data||typeof data!=='object') return;
+      state.autoEbit=data.autoEbit!==false;
+      state.autoNet=data.autoNet!==false;
+      state.applied=!!data.applied;
+      inputs().forEach(({field,el})=>{
+        if(data.values&&Object.prototype.hasOwnProperty.call(data.values,field)) el.value=data.values[field];
+        else el.value='';
+      });
+      if(state.autoEbit||state.autoNet) recalcDerived();
+      save();
+      rerender();
+    }
+  };
   window.downloadSampleFile=downloadSample;
   if(typeof applyTranslations==='function') applyTranslations(typeof currentLang!=='undefined'?currentLang:'ru');
   updateDashboard();
