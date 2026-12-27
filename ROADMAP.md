@@ -7,7 +7,7 @@
 | **1. Фиксация стабильной версии** | Аудит, `.gitignore`, тесты, документация, скрипт бэкапа, Git-тег `v1.0.0`, push | Нет | Незамеченные секреты (проверено: отсутствуют) | Завершён (`15573c6`, `v1.0.0`) |
 | **2. Модернизация архитектуры (Vite)** | Центральный реестр инструментов, чистые модули (`core/`, `storage/`, `i18n/`, `theme/`, `security/`), CSP, миграция данных, E2E/интеграционные тесты | Этап 1 | Регрессии в 90 существующих разделах и inline-зависимостях | Завершён (локальный фундамент + `vite build`) |
 | **3. Supabase и многопользовательская архитектура** | Multi-tenant SQL-миграции (`organizations`, `memberships`, `invitations`, 7 ролей), RLS, Auth/2FA, очередь офлайн-синхронизации, тесты изоляции 2 предприятий | Этап 2 | Живое подключение требует внешних учётных данных Supabase и SMTP | Подготовлен локально (ожидает живой Supabase) |
-| **4. Публикация и SaaS-модель** | Окружения Dev/Staging/Prod, GitHub Actions CI/CD, `_headers` (строгая CSP), `sitemap.xml`, `robots.txt`, тарифы Free/Pro/Business/Enterprise, feature-gates, `/admin` | Этап 3 | Реальные платежи и домен требуют подтверждения владельца | Запланировано |
+| **4. Публикация и SaaS-модель** | Окружения Dev/Staging/Prod, GitHub Actions CI/CD, `_headers` (строгая CSP), `sitemap.xml`, `robots.txt`, тарифы Free/Pro/Business/Enterprise, feature-gates, `/admin` | Этап 3 | Реальные платежи и домен требуют подтверждения владельца | Подготовлен локально (без платежей и домена) |
 | **5. Интеллектуальная система менеджмента** | Единая бизнес-модель, цепочка передачи данных `PESTEL → SWOT → TOWS → Strategy → BSC → OKR → KPI → Projects → RACI → Budget → Control`, Executive Dashboard, AI Provider Adapter (включая Ollama), API-контракт Forixa | Этапы 2–4 | Вымышленные данные в рабочем пространстве, prompt injection, утечка контекста между организациями | Запланировано |
 
 ## Чек-листы этапов
@@ -38,11 +38,12 @@
 - [ ] Подключить живой проект Supabase (Auth/SMTP/2FA и smoke-тест живого RLS) — **заблокировано отсутствием внешних ключей Supabase**.
 
 ### Этап 4. Подготовка к публикации и коммерческая SaaS-модель
-- [ ] Создать GitHub Actions workflow `.github/workflows/ci.yml` (тесты, аудит безопасности, сборка).
-- [ ] Подготовить окружения `dev` / `staging` / `production` (конфигурация и документация).
-- [ ] Добавить `robots.txt`, `sitemap.xml`, актуализировать `_headers`, `_redirects`, PWA-манифест.
-- [ ] Реализовать систему тарифов и feature-flags (`src/saas/plans.js`: Free, Professional, Business, Enterprise).
-- [ ] Реализовать защищённый каркас административной панели `/admin` (пользователи, предприятия, подписки, тарифы, лимиты, статистика, нарушения, системные журналы).
+- [x] Создать GitHub Actions workflow `.github/workflows/ci.yml` (синтаксис, тесты, аудит секретов, сборка Vite).
+- [x] Подготовить окружения `dev` / `staging` / `production` (документация и `.env.example`).
+- [x] Добавить `robots.txt`, `sitemap.xml`, актуализировать `_headers`, `_redirects`, PWA-манифест.
+- [x] Реализовать систему тарифов и feature-flags (`src/saas/plans.js`: Free, Professional, Business, Enterprise) и `src/saas/error-monitor.js`.
+- [x] Реализовать защищённый каркас административной панели `/admin/index.html` (без фиктивных пользователей/платежей).
+- [ ] Подключить домен, Cloudflare Pages и реальный биллинг — **ожидает подтверждения владельца**.
 
 ### Этап 5. Интеллектуальная система менеджмента
 - [ ] Реализовать единую графовую/реляционную бизнес-модель (`src/domain/business-model.js`).

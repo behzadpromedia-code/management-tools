@@ -3,7 +3,7 @@ import path from 'node:path';
 import { defineConfig } from 'vite';
 
 const STATIC_FILES = ['manifest.json', 'sw.js', '_headers', '_redirects', 'robots.txt', 'sitemap.xml'];
-const STATIC_DIRS = ['assets'];
+const STATIC_DIRS = ['assets', 'admin'];
 
 function copyStaticPlugin() {
   return {

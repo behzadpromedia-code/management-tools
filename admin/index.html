@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Административная панель платформы — Инструменты менеджмента</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <style>
+    :root{--bg:#090E15;--panel:#101722;--border:rgba(148,163,184,.18);--ink:#EDF2F7;--muted:#8B9AB0;--accent:#34D399;--warn:#FBBF24;}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,sans-serif;padding:32px 20px}
+    .wrap{max-width:1040px;margin:0 auto}
+    .head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid var(--border)}
+    h1{margin:0;font-size:22px}
+    .badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid rgba(251,191,36,.4);background:rgba(251,191,36,.12);color:var(--warn);font-size:12px;font-weight:600}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .tile h3{margin:0 0 6px;font-size:14px;color:var(--accent)}
+    .tile p{margin:0;color:var(--muted);font-size:13px}
+    a.btn{display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid var(--border);color:var(--ink);text-decoration:none;font-size:13px}
+    a.btn:hover{border-color:var(--accent)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="head">
+      <div>
+        <h1>Административная панель платформы</h1>
+        <p style="margin:6px 0 0;color:var(--muted)">Отдельный маршрут управления для ролей <code>platform_super_admin</code> и <code>platform_admin</code>.</p>
+      </div>
+      <span class="badge">Требуется подключение Supabase Auth</span>
+    </header>
+
+    <section class="card" role="alert">
+      <strong>Серверное подключение пока не активировано.</strong>
+      <p style="margin:8px 0 0;color:var(--muted)">
+        Панель намеренно не отображает фиктивных пользователей, платежи или журналы.
+        Для активации настройте проект Supabase, примените миграции
+        <code>database/001_initial_schema.sql</code>, <code>002_hardening.sql</code> и <code>003_multitenancy_rbac.sql</code>,
+        назначьте роль <code>platform_super_admin</code> и включите аутентификацию через серверное окружение.
+      </p>
+      <p style="margin:12px 0 0"><a class="btn" href="../index.html">← Вернуться в рабочую панель</a></p>
+    </section>
+
+    <section class="grid">
+      <div class="card tile"><h3>Пользователи</h3><p>Учётные записи, подтверждение email, статус 2FA, блокировки.</p></div>
+      <div class="card tile"><h3>Предприятия</h3><p>Тенанты, владельцы, численность участников, мягкое удаление.</p></div>
+      <div class="card tile"><h3>Подписки и тарифы</h3><p>Free, Professional, Business, Enterprise. Реальные платежи не подключены.</p></div>
+      <div class="card tile"><h3>Лимиты и квоты</h3><p>Организации, сотрудники, рабочие области, месячные AI-запросы.</p></div>
+      <div class="card tile"><h3>Статистика использования</h3><p>Агрегаты из таблицы <code>usage_events</code> без раскрытия приватных данных.</p></div>
+      <div class="card tile"><h3>Нарушения и модерация</h3><p>Очередь инцидентов, злоупотреблений AI и нарушений политики.</p></div>
+      <div class="card tile"><h3>Системные журналы</h3><p>Неизменяемый серверный <code>admin_audit_log</code> и <code>ai_audit_log</code>.</p></div>
+      <div class="card tile"><h3>Контент и переводы</h3><p>Публикация справочников, порядок разделов, локали <code>RU / EN / DE / FA</code>.</p></div>
+    </section>
+  </div>
+</body>
+</html>

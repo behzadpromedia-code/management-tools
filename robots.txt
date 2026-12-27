@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /database/
+Disallow: /scripts/
+Disallow: /tests/
+
+Sitemap: https://YOUR_DOMAIN_HERE/sitemap.xml
